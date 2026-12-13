@@ -49,8 +49,17 @@ body {
 
 /* The header takes the text colour rather than blending, so it stays clean over the strong project colours.
    The logo is inline SVG drawn in the current colour. */
+/* The header stays pinned to the top with the page's own background behind it, so content scrolls under it
+   cleanly instead of showing through. It follows the project colours with the page. */
 .site-header {
 	mix-blend-mode: normal;
+	background-color: var(--backdrop, var(--paper));
+	transition: padding 0.3s ease, background-color 0.9s ease;
+	padding-bottom: 32px;
+}
+
+.site-header.is-condensed {
+	padding-bottom: 24px;
 }
 
 .site-header .site-nav,
@@ -79,12 +88,12 @@ body {
 	height: 38px;
 }
 
-/* The intro fills the first screen exactly, under the header (108px: 40px above
-   the logo, the 48px logo, 20px below). */
+/* The intro fills the first screen exactly, under the header (120px: 40px above
+   the logo, the 48px logo, 32px below). */
 .first-screen {
 	display: flex;
 	flex-direction: column;
-	height: calc(100svh - 108px);
+	height: calc(100svh - 120px);
 	min-height: 560px;
 }
 
