@@ -1,0 +1,579 @@
+:root {
+	--paper: #f5f0eb;
+	--ink: #222;
+	--ink-warm: #2e1116;
+	--muted: #878787;
+	--body: #6b6b6b; /* body text */
+	--serif: "EB Garamond", "Times New Roman", serif;
+	--sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+	/* Layout: a 12-column grid between the page margins, and one vertical rhythm for the gaps between blocks. */
+	--gutter: clamp(20px, 8.7vw, 125px);
+	--col-gap: clamp(16px, 1.7vw, 24px);
+	--photo-gap: 8px;
+	--space-s: 24px;
+	--space-m: clamp(32px, 3.4vw, 48px);
+	--space-l: clamp(80px, 8.5vw, 120px);
+	--row-height: clamp(220px, 27vw, 390px); /* project photo rows */
+	--space-xl: clamp(128px, 16vw, 240px);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--body);
+	font-family: var(--serif);
+	font-weight: 400;
+	font-size: 22px;
+	line-height: 1.15;
+	letter-spacing: -0.2px;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 5px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+	margin: 0;
+}
+
+/* Headlines stay dark; body text is gray. */
+h1,
+h2,
+h3 {
+	color: var(--ink);
+}
+
+a {
+	color: inherit;
+}
+
+.wrap {
+	padding: 0 var(--gutter);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--col-gap);
+}
+
+/* Header: small caps links either side of the logo, pinned while scrolling with no background. It blends with
+   "difference", so its colors flip against whatever is behind it: the light logo file and #c7dfd5 (paper minus
+   --ink-warm) land on ink over the page and turn light over photos. Condensed on scroll by header.js. */
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	mix-blend-mode: difference;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	padding-top: 40px;
+	padding-bottom: 20px;
+	transition: padding 0.3s ease;
+}
+
+.site-header.is-condensed {
+	padding-top: 16px;
+	padding-bottom: 16px;
+}
+
+.site-nav {
+	display: flex;
+	gap: var(--space-s);
+	font-family: var(--sans);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--ink-warm);
+}
+
+.site-header .site-nav {
+	color: #c7dfd5;
+}
+
+.site-nav--end {
+	justify-content: flex-end;
+}
+
+.site-nav a {
+	text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.logo img {
+	width: auto;
+	height: 48px;
+	transition: height 0.3s ease;
+	animation: boil 0.52s infinite;
+}
+
+.is-condensed .logo img {
+	height: 38px;
+}
+
+/* Hand-drawn wobble: the logo steps through the four filters header.js adds. */
+@keyframes boil {
+	0%, 24.9% { filter: url(#boil-1); }
+	25%, 49.9% { filter: url(#boil-2); }
+	50%, 74.9% { filter: url(#boil-3); }
+	75%, 100% { filter: url(#boil-4); }
+}
+
+/* Hero: the photo bleeds off the left edge of the window; the headline and intro sit low on the right. */
+
+.hero {
+	display: grid;
+	grid-template-columns: 57% 1fr;
+	align-items: end;
+	padding-top: var(--space-m);
+}
+
+.hero-photo img {
+	width: 100%;
+	aspect-ratio: var(--r);
+	object-fit: cover;
+	border-radius: 0 5px 5px 0;
+}
+
+/* The photo bleeds off the left edge; its caption starts on the page margin. */
+.hero-photo figcaption {
+	padding-left: var(--gutter);
+}
+
+.hero-text {
+	padding: 0 var(--gutter) clamp(32px, 4.6vw, 66px) clamp(24px, 2.6vw, 37px);
+}
+
+.hero h1 {
+	font-size: clamp(44px, 5vw, 72px);
+	font-weight: 400;
+	line-height: 0.86;
+	letter-spacing: -0.02em;
+	color: var(--ink-warm);
+	text-wrap: balance;
+}
+
+.lede {
+	max-width: 19em;
+	margin: var(--space-m) 0 0 clamp(0px, 5.6vw, 80px);
+	font-size: 20px;
+	line-height: 1.2;
+	color: #918889;
+}
+
+/* Projects: place and type on one line with the piece's name and a line about it underneath, then a strip of
+   photos at one height. The strip starts on the page margin, runs across the whole window and drifts left on
+   a loop (strips.js); it can be dragged or swiped. */
+
+.projects {
+	overflow-x: clip;
+	padding-top: var(--space-xl);
+}
+
+.project + .project {
+	margin-top: var(--space-l);
+}
+
+.project-head {
+	margin-bottom: clamp(24px, 2.6vw, 36px);
+	position: relative;
+}
+
+.project-place {
+	font-size: clamp(30px, 2.8vw, 40px);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.04em;
+}
+
+.project-place span {
+	color: var(--muted);
+}
+
+.project-note {
+	margin-top: 4px;
+	font-weight: 400;
+	line-height: 1.15;
+	color: var(--muted);
+}
+
+.project-note strong {
+	font-weight: 500;
+	color: var(--ink);
+}
+
+.photos {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--photo-gap);
+}
+
+.photos > * {
+	flex: none;
+}
+
+.photos img {
+	width: auto;
+	height: var(--row-height);
+	object-fit: cover;
+}
+
+.photos figure img,
+.photos figure video {
+	width: 100%;
+	height: auto;
+	aspect-ratio: var(--r);
+}
+
+.photos figure {
+	width: calc(var(--row-height) * var(--r));
+}
+
+.photos video {
+	display: block;
+	border-radius: 5px;
+	object-fit: cover;
+}
+
+/* Pause button for a strip's drift, added by strips.js at the right end of the project's title line. */
+.strip-toggle {
+	position: absolute;
+	top: 0.9em;
+	right: 0;
+	padding: 4px 0;
+	border: 0;
+	background: none;
+	color: var(--ink-warm);
+	font-family: var(--sans);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.strip-toggle:hover,
+.strip-toggle:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.strip {
+	margin: 0 calc(-1 * var(--gutter));
+	padding-left: var(--gutter);
+	cursor: grab;
+}
+
+.strip.is-dragging {
+	cursor: grabbing;
+}
+
+/* Moved by strips.js with transforms: the strip doesn't scroll itself, and vertical swipes still scroll the page. */
+.strip.is-belt {
+	overflow: hidden;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.strip.is-belt > * {
+	will-change: transform;
+}
+
+figcaption {
+	margin-top: 14px;
+	font-size: 11px;
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+}
+
+/* Pitch */
+
+.pitch {
+	padding-top: var(--space-xl);
+}
+
+.pitch h2,
+.studio h2,
+.contact h2 {
+	max-width: 14em;
+	margin: 0 auto;
+	font-size: clamp(44px, 5.6vw, 80px);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.05em;
+	text-align: center;
+	text-wrap: balance;
+}
+
+
+.uses {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin-top: var(--space-l);
+	padding: 0;
+	list-style: none;
+}
+
+.uses li {
+	padding-right: var(--col-gap);
+	font-size: 19px;
+	line-height: 1.15;
+}
+
+.uses h3 {
+	margin-bottom: 8px;
+	font-size: clamp(32px, 2.8vw, 40px);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	white-space: nowrap;
+}
+
+.pitch .photos {
+	margin-top: var(--space-m);
+}
+
+/* The office photos share one height and fill the width. */
+.pitch .photos > * {
+	flex: var(--r) 1 0;
+	min-width: 0;
+}
+
+.pitch .photos img {
+	width: 100%;
+	height: auto;
+	aspect-ratio: var(--r);
+}
+
+.pitch-copy {
+	grid-template-columns: 1fr 1fr;
+	max-width: 860px;
+	margin: var(--space-m) auto 0;
+	column-gap: var(--space-m);
+	font-size: 20px;
+	line-height: 1.2;
+}
+
+.pitch-copy h3 {
+	margin-bottom: 12px;
+	font-size: clamp(32px, 2.8vw, 40px);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: -0.04em;
+}
+
+/* Section break: a thin full-width rule with a section sign in the middle. */
+.section-break {
+	position: relative;
+	height: 0;
+	margin: var(--space-xl) 0 0;
+	border: 0;
+	border-top: 1px solid rgba(34, 34, 34, 0.18);
+	overflow: visible;
+}
+
+.section-break::after {
+	content: "§";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	padding: 0 12px;
+	transform: translate(-50%, -55%);
+	background: var(--paper);
+	font-size: 16px;
+	line-height: 1;
+}
+
+/* Studio work: one tall painting on the right, two stacked on the left, ruled apart by a thin gap. */
+
+.studio {
+	padding-top: var(--space-xl);
+}
+
+.studio h2 {
+	font-weight: 400;
+}
+
+/* The tall painting sets the height; the two on the left share it, each photo above its caption. */
+.studio-grid {
+	display: grid;
+	grid-template-columns: 485fr 603fr;
+	column-gap: var(--photo-gap);
+	max-width: 1093px;
+	margin: var(--space-m) auto 0;
+}
+
+.studio-grid figure {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.studio-grid img {
+	width: 100%;
+	object-fit: cover;
+}
+
+.studio-stack {
+	display: grid;
+	grid-template-rows: 773fr 575fr;
+	row-gap: var(--space-s);
+}
+
+.studio-stack img {
+	flex: 1 1 0;
+	min-height: 0;
+}
+
+/* Contact */
+
+.contact {
+	padding: var(--space-xl) var(--gutter);
+	text-align: center;
+}
+
+.contact h2 {
+	max-width: none;
+}
+
+.contact h2 a {
+	text-decoration: none;
+}
+
+.contact h2 a:hover,
+.contact h2 a:focus-visible {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.12em;
+}
+
+.contact p {
+	margin-top: var(--space-m);
+	font-size: 26px;
+	line-height: 1.25;
+}
+
+.globe {
+	display: block;
+	width: 32px;
+	height: 32px;
+	margin: var(--space-s) auto 0;
+}
+
+/* A dark gray rule across the whole window sets the footer off from the page. */
+.site-footer {
+	display: flex;
+	justify-content: space-between;
+	padding-top: var(--space-s);
+	padding-bottom: var(--space-m);
+	border-top: 1px solid #4a4a4a;
+}
+
+/* Motion */
+
+.motion .reveal {
+	opacity: 0;
+	transform: translateY(24px);
+	transition:
+		opacity 1.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+		transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.motion .reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.logo img {
+		animation: none;
+	}
+}
+
+/* Tablets: the project note moves under the place, and the uses go two by two. */
+
+@media (max-width: 900px) {
+	.hero {
+		grid-template-columns: 1fr;
+	}
+
+	.hero-text {
+		padding: var(--space-m) var(--gutter) 0;
+	}
+
+	.lede {
+		margin-left: 0;
+	}
+
+	.uses {
+		grid-template-columns: 1fr 1fr;
+		row-gap: var(--space-m);
+	}
+}
+
+/* Phones: the office photos and two-column blocks stack. */
+
+@media (max-width: 600px) {
+	.site-header {
+		padding-top: 24px;
+		padding-bottom: 16px;
+	}
+
+	.logo img,
+	.is-condensed .logo img {
+		height: 38px;
+	}
+
+	.site-nav .nav-cta {
+		display: none;
+	}
+
+	.pitch .photos {
+		flex-wrap: wrap;
+	}
+
+	.pitch .photos > * {
+		flex-basis: 100%;
+	}
+
+	.pitch-copy,
+	.studio-grid {
+		grid-template-columns: 1fr;
+		row-gap: var(--space-s);
+	}
+}
