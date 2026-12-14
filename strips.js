@@ -5,10 +5,10 @@
 //
 // A strip waits on its first photo for a moment after it comes into view, pauses while hovered, and stops
 // drifting for good once someone drags it or uses the arrow keys, so they can look at their own pace. Each
-// drifting strip has a pause button. Phones and reduced motion get no drift at all; swiping still works.
+// drifting strip has a pause button. Reduced motion gets no drift at all; swiping still works.
 const SPEED = 22; // px per second
 const HOLD = 1500; // ms on the first photo before drifting
-const still = matchMedia("(prefers-reduced-motion: reduce), (max-width: 600px)").matches;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const spanish = document.documentElement.lang === "es";
 const LABELS = spanish ? { pause: "Pausa", play: "Reproducir" } : { pause: "Pause", play: "Play" };
 
