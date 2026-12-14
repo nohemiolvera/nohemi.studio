@@ -872,4 +872,15 @@ body {
 			transition: none;
 		}
 	}
+
+	/* The closing lines keep their breaks on phones: no wrapping, with the size scaled down just enough for
+	   the longest line to fit between the margins (Spanish lines run longer, so they scale more). */
+	.reach .reach-poem {
+		white-space: nowrap;
+		font-size: min(16px, calc((100vw - 2 * var(--gutter)) / 25));
+	}
+
+	:lang(es) .reach .reach-poem {
+		font-size: min(16px, calc((100vw - 2 * var(--gutter)) / 33));
+	}
 }
